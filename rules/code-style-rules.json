@@ -1,0 +1,67 @@
+{
+  "name": "code-style-rules",
+  "description": "Code style and formatting rules",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "prefer-const",
+      "name": "Prefer const over let",
+      "description": "Use const for variables that are never reassigned",
+      "type": "code-style",
+      "severity": "info",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "let\\s+\\w+\\s*=.*(?!.*=)",
+      "message": "Consider using 'const' instead of 'let' for variables that are not reassigned."
+    },
+    {
+      "id": "no-var",
+      "name": "No var declarations",
+      "description": "Use let or const instead of var",
+      "type": "code-style",
+      "severity": "warning",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "\\bvar\\s+",
+      "message": "Avoid using 'var'. Use 'let' or 'const' instead for better scoping."
+    },
+    {
+      "id": "require-strict-equality",
+      "name": "Use strict equality",
+      "description": "Use === instead of ==",
+      "type": "code-style",
+      "severity": "warning",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "[^!=]==[^=]",
+      "message": "Use strict equality (===) instead of loose equality (==)."
+    },
+    {
+      "id": "no-console-log",
+      "name": "No console.log in production",
+      "description": "Remove console.log statements from production code",
+      "type": "code-style",
+      "severity": "info",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "console\\.log\\(",
+      "message": "Remove console.log statements from production code. Use proper logging frameworks."
+    },
+    {
+      "id": "require-error-handling",
+      "name": "Error handling required",
+      "description": "All async operations should have error handling",
+      "type": "best-practices",
+      "severity": "warning",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "await\\s+\\w+.*(?!try|catch)",
+      "message": "Add proper error handling for async operations using try-catch blocks."
+    }
+  ]
+}

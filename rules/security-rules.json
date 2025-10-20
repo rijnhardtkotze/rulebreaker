@@ -1,0 +1,67 @@
+{
+  "name": "security-rules",
+  "description": "Security-focused rules for code generation",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "no-eval",
+      "name": "No eval() usage",
+      "description": "Prohibits the use of eval() function for security reasons",
+      "type": "security",
+      "severity": "error",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "eval\\s*\\(",
+      "message": "Use of eval() is prohibited due to security risks. Use safer alternatives like JSON.parse() or Function constructor with proper sanitization."
+    },
+    {
+      "id": "no-sql-injection",
+      "name": "Prevent SQL injection",
+      "description": "Detect potential SQL injection vulnerabilities",
+      "type": "security",
+      "severity": "error",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "\\$\\{.*\\}.*SELECT|\\+.*SELECT|\\\".*\\+.*\\\".*FROM",
+      "message": "Potential SQL injection detected. Use parameterized queries or prepared statements."
+    },
+    {
+      "id": "no-hardcoded-secrets",
+      "name": "No hardcoded secrets",
+      "description": "Prevent hardcoded API keys, passwords, or tokens",
+      "type": "security",
+      "severity": "error",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "(api[_-]?key|password|secret|token)\\s*=\\s*['\"][^'\"]{8,}['\"]",
+      "message": "Hardcoded secrets detected. Use environment variables or secure secret management systems."
+    },
+    {
+      "id": "require-input-validation",
+      "name": "Input validation required",
+      "description": "Ensure user input is validated",
+      "type": "security",
+      "severity": "warning",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "antiPattern": "(validate|sanitize|check|verify|assert).*input",
+      "message": "Input validation not detected. Always validate and sanitize user input."
+    },
+    {
+      "id": "no-dangerous-functions",
+      "name": "Avoid dangerous functions",
+      "description": "Prohibit use of potentially dangerous functions",
+      "type": "security",
+      "severity": "warning",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "(exec|system|shell_exec|passthru|proc_open)\\s*\\(",
+      "message": "Use of potentially dangerous function detected. Ensure proper input validation and consider safer alternatives."
+    }
+  ]
+}

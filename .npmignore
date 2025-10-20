@@ -1,0 +1,15 @@
+src/
+examples/
+docs/
+*.test.ts
+*.spec.ts
+__tests__/
+coverage/
+.vscode/
+.idea/
+*.log
+.env
+tsconfig.json
+jest.config.js
+.eslintrc.js
+.prettierrc.js

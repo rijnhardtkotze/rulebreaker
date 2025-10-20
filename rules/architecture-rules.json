@@ -1,0 +1,66 @@
+{
+  "name": "architecture-rules",
+  "description": "Architectural pattern and structure rules",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "single-responsibility",
+      "name": "Single Responsibility Principle",
+      "description": "Functions should have a single, well-defined responsibility",
+      "type": "architecture",
+      "severity": "info",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "message": "Ensure functions follow the Single Responsibility Principle - each function should do one thing well.",
+      "metadata": {
+        "reference": "SOLID principles"
+      }
+    },
+    {
+      "id": "no-global-state",
+      "name": "Avoid global state",
+      "description": "Minimize use of global variables",
+      "type": "architecture",
+      "severity": "warning",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "pattern": "^(var|let|const)\\s+\\w+\\s*=.*(?=\\n\\n|\\nfunction|\\nclass)",
+      "message": "Avoid global state. Encapsulate state within classes or modules."
+    },
+    {
+      "id": "prefer-composition",
+      "name": "Prefer composition over inheritance",
+      "description": "Use composition patterns instead of deep inheritance hierarchies",
+      "type": "architecture",
+      "severity": "info",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "message": "Consider using composition over inheritance for better flexibility and maintainability."
+    },
+    {
+      "id": "dependency-injection",
+      "name": "Use dependency injection",
+      "description": "Prefer dependency injection over hardcoded dependencies",
+      "type": "architecture",
+      "severity": "info",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "message": "Use dependency injection to make code more testable and maintainable."
+    },
+    {
+      "id": "interface-segregation",
+      "name": "Interface Segregation",
+      "description": "Clients should not depend on interfaces they don't use",
+      "type": "architecture",
+      "severity": "info",
+      "providers": ["*"],
+      "agents": ["*"],
+      "enabled": true,
+      "message": "Keep interfaces focused and minimal. Don't force clients to implement methods they don't need."
+    }
+  ]
+}
