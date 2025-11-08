@@ -2,7 +2,20 @@
 
 A comprehensive rule management system for agentic code generation across different LLM providers and agents.
 
-## Features
+## 🚀 Autonomous Agent Engine (In Development)
+
+RuleBreaker is evolving into a **generalist autonomous rule engine** with support for:
+- ✨ **Claude Code Integration**: Native support for Claude Code agents and sub-agents
+- 🔌 **MCP Server Support**: Connect to Model Context Protocol servers for external context
+- 💾 **Open Memory**: Stateless context persistence across sessions
+- 📝 **agents.md Configuration**: Codex-style agent definition files
+- 🤖 **Autonomous Operation**: Intelligent decision-making and self-correction
+
+**📋 See the implementation plan:** [docs/PLAN_SUMMARY.md](docs/PLAN_SUMMARY.md)
+
+---
+
+## Current Features
 
 - **Multi-Provider Support**: Works with OpenAI, Anthropic, Google, and other LLM providers
 - **Agent-Specific Rules**: Define different rule sets for different agents
@@ -75,8 +88,13 @@ Rules are defined in JSON or YAML format:
 
 ## Documentation
 
-See the `docs/` directory for detailed documentation:
+### Planning & Architecture
+- **[Plan Summary](docs/PLAN_SUMMARY.md)** - Quick overview of autonomous agent features
+- **[Detailed Plan](docs/autonomous-agent-plan.md)** - Complete architecture and specifications
+- **[Implementation Roadmap](docs/implementation-roadmap.md)** - Timeline and deliverables
+- **[agents.md Example](agents.md)** - Sample agent configuration file
 
+### Current Documentation
 - [Architecture](docs/architecture.md)
 - [Rule Definition Guide](docs/rule-definition.md)
 - [Provider Integration](docs/provider-integration.md)
